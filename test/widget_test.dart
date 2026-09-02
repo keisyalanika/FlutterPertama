@@ -1,30 +1,41 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:new_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Pricing card renders package details', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Layanan IT'), findsOneWidget);
+    expect(find.text('Paket Profesional'), findsOneWidget);
+    expect(find.text('Rp 5.000.000'), findsOneWidget);
+    expect(find.text('/ proyek'), findsOneWidget);
+    expect(find.text('Rekomendasi'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Pilih Paket'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    for (final feature in [
+      'Desain UI/UX Khusus',
+      'Setup Database',
+      'Konsultasi IT',
+      'Maintenance Sistem',
+    ]) {
+      expect(find.text(feature), findsOneWidget);
+    }
+
+    expect(find.byIcon(Icons.laptop_mac), findsOneWidget);
+  });
+
+  testWidgets('Button shows snackbar when pressed', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    final button = find.widgetWithText(ElevatedButton, 'Pilih Paket');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+
+    await tester.tap(button);
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Paket Profesional dipilih!'), findsOneWidget);
   });
 }
